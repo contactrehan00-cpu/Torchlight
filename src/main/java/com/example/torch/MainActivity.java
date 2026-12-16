@@ -15,7 +15,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         Button button = new Button(this);
-        button.setText("জ্বালান");
+        button.setText("ON");
         button.setTextSize(32);
         setContentView(button);
 
@@ -28,13 +28,13 @@ public class MainActivity extends Activity {
                     if (flash != null && flash) {
                         camera.setTorchMode(id, !on);
                         on = !on;
-                        button.setText(on ? "নিভান" : "জ্বালান");
+                        button.setText(on ? "OFF" : "ON");
                         return;
                     }
                 }
-                Toast.makeText(this, "ফ্ল্যাশ পাওয়া যায়নি", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "No flash found", Toast.LENGTH_SHORT).show();
             } catch (Exception e) {
-                Toast.makeText(this, "টর্চ চালু করা যায়নি", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Could not turn on torch", Toast.LENGTH_SHORT).show();
             }
         });
     }
